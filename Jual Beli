@@ -1,0 +1,55 @@
+
+#====== Program Jual Beli ====
+
+daftar_barang = []
+akun_admin = {"Yedi": "123"}
+
+def login_sistem():
+    username = input("Masukan Username : ")
+    password = input("Masukan Password : ")
+
+    if username in akun_admin and akun_admin[username] == password:
+        print("Login Berhasil!")
+        menu() 
+    else:
+        print("Login Gagal! Program berhenti.")
+
+def tambah_barang():
+    nama_barang = input("Nama barang: ")
+    harga = input("Harga: ")
+    stok = input("Stok: ")
+
+    barang_baru = {"nama": nama_barang, "harga": harga, "stok": stok}
+
+    daftar_barang.append(barang_baru)
+    print("Barang berhasil ditambahkan!!!")
+
+def lihat_barang():
+    if len(daftar_barang) == 0:
+        print("Belum ada data barang.")
+    else:
+        print("\n=== DAFTAR BARANG ====")
+        for i, barang in enumerate(daftar_barang):
+            print(f"{i+1}. {barang['nama']} - Rp{barang['harga']} - Stok: {barang['stok']}")
+
+def menu(): 
+    while True:
+        print("\n=== MENU UTAMA ====")
+        print("1. Tambah Barang")
+        print("2. Lihat Barang")
+        print("3. KELUAR")
+
+        pilihan = input("Pilih menu: ")
+        
+        if pilihan == "1":
+            tambah_barang()
+        elif pilihan == "2":
+            lihat_barang()
+        elif pilihan == "3":
+            print("Program selesai.")
+            break
+        else:
+            print("Pilihan tidak valid") 
+
+
+login_sistem()
